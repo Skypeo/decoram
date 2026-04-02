@@ -1,0 +1,2139 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DECOCERAM Haller — Carrelage Vente & Pose | Monswiller</title>
+    <meta name="description" content="Depuis 1993, Decoceram Haller vous accompagne dans vos projets carrelage. Showroom 300m² à Monswiller. Vente et pose professionnelle.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Josefin+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ========================================
+           VARIABLES — Palette originale Decoceram
+           ======================================== */
+        :root {
+            --gold: #B1954D;
+            --gold-light: #C9AD6A;
+            --gold-dark: #89813C;
+            --brown-deep: #282121;
+            --brown-border: #504526;
+            --black: #100F0F;
+            --cream: #F5F0E1;
+            --cream-dark: #E8DFD0;
+            --warm-white: #FAF7F2;
+            --text-dark: #1A1714;
+            --text-muted: #6B6358;
+            --text-light: #9B9285;
+
+            --font-heading: 'Cinzel', serif;
+            --font-body: 'Josefin Sans', sans-serif;
+
+            --radius-sm: 6px;
+            --radius-md: 10px;
+            --radius-lg: 14px;
+
+            --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+            --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        /* ========================================
+           RESET & BASE
+           ======================================== */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--font-body);
+            font-weight: 300;
+            color: var(--text-dark);
+            background: var(--warm-white);
+            overflow-x: hidden;
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Grain texture overlay */
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.035;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+            background-repeat: repeat;
+            background-size: 256px;
+        }
+
+        /* ========================================
+           CUSTOM CURSOR (desktop only)
+           ======================================== */
+        .cursor-dot,
+        .cursor-ring {
+            display: none;
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            .cursor-dot {
+                display: block;
+                position: fixed;
+                width: 6px;
+                height: 6px;
+                background: var(--gold);
+                border-radius: 50%;
+                pointer-events: none;
+                z-index: 10001;
+                transition: transform 0.15s var(--ease-out-expo);
+            }
+
+            .cursor-ring {
+                display: block;
+                position: fixed;
+                width: 40px;
+                height: 40px;
+                border: 1.5px solid var(--gold);
+                border-radius: 50%;
+                pointer-events: none;
+                z-index: 10000;
+                transition: transform 0.4s var(--ease-out-expo), opacity 0.3s;
+                opacity: 0.5;
+            }
+
+            .cursor-ring.hover {
+                transform: translate(-50%, -50%) scale(1.8);
+                opacity: 0.2;
+                border-color: var(--gold-light);
+            }
+
+            body {
+                cursor: none;
+            }
+
+            a, button, .hover-target {
+                cursor: none;
+            }
+        }
+
+        /* ========================================
+           TOP BAR — Réseaux sociaux
+           ======================================== */
+        .topbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1001;
+            background: var(--brown-deep);
+            padding: 0.45rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: var(--font-body);
+            font-size: 0.7rem;
+            color: rgba(245, 240, 225, 0.6);
+            letter-spacing: 0.05em;
+            transition: transform 0.4s var(--ease-out-expo);
+        }
+
+        .topbar.hidden {
+            transform: translateY(-100%);
+        }
+
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .topbar-left a {
+            color: rgba(245, 240, 225, 0.6);
+            transition: color 0.3s;
+        }
+
+        .topbar-left a:hover {
+            color: var(--gold-light);
+        }
+
+        .topbar-social {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .topbar-social a {
+            color: rgba(245, 240, 225, 0.5);
+            display: flex;
+            align-items: center;
+            transition: color 0.3s;
+        }
+
+        .topbar-social a:hover {
+            color: var(--gold-light);
+        }
+
+        /* ========================================
+           NAVIGATION — Shrinking sticky header
+           ======================================== */
+        .nav {
+            position: fixed;
+            top: 34px;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1.5rem 3rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: padding 0.5s var(--ease-out-expo), background 0.5s, top 0.4s var(--ease-out-expo);
+        }
+
+        .nav.scrolled {
+            top: 0;
+            padding: 0.8rem 3rem;
+            background: rgba(250, 247, 242, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(177, 149, 77, 0.15);
+        }
+
+        .nav-logo {
+            font-family: var(--font-heading);
+            font-size: 1.4rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            color: var(--gold);
+            transition: font-size 0.5s var(--ease-out-expo);
+            white-space: nowrap;
+        }
+
+        .nav.scrolled .nav-logo {
+            font-size: 1.1rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            font-family: var(--font-body);
+            font-size: 0.8rem;
+            font-weight: 400;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 50%;
+            width: 0;
+            height: 1px;
+            background: var(--gold);
+            transition: width 0.4s var(--ease-out-expo), left 0.4s var(--ease-out-expo);
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+            left: 0;
+        }
+
+        .nav-cta {
+            font-family: var(--font-body);
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--cream) !important;
+            background: var(--gold-dark);
+            padding: 0.6rem 1.5rem;
+            border: none;
+            border-radius: var(--radius-sm);
+            transition: background 0.4s, transform 0.3s;
+        }
+
+        .nav-cta:hover {
+            background: var(--gold);
+            transform: translateX(4px);
+        }
+
+        .nav-cta::after {
+            display: none !important;
+        }
+
+        /* Hamburger */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            background: none;
+            border: none;
+            padding: 8px;
+            z-index: 1001;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 28px;
+            height: 1.5px;
+            background: var(--gold);
+            transition: transform 0.4s var(--ease-out-expo), opacity 0.3s;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        /* Mobile menu */
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: var(--warm-white);
+            z-index: 999;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+            opacity: 0;
+            transition: opacity 0.5s var(--ease-out-expo);
+        }
+
+        .mobile-menu.open {
+            display: flex;
+            opacity: 1;
+        }
+
+        .mobile-menu a {
+            font-family: var(--font-heading);
+            font-size: clamp(1.4rem, 4vw, 2rem);
+            font-weight: 400;
+            color: var(--text-dark);
+            letter-spacing: 0.05em;
+            transition: color 0.3s;
+        }
+
+        .mobile-menu a:hover {
+            color: var(--gold);
+        }
+
+        .mobile-menu .mobile-cta {
+            margin-top: 1rem;
+            font-family: var(--font-body);
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--cream);
+            background: var(--gold-dark);
+            padding: 0.8rem 2rem;
+            border-radius: var(--radius-sm);
+        }
+
+        /* ========================================
+           HERO — Split-screen asymétrique
+           ======================================== */
+        .hero {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 8rem 4rem 4rem 5rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-tag {
+            font-family: var(--font-body);
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 2rem;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .hero-title {
+            font-family: var(--font-heading);
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            font-weight: 400;
+            line-height: 1.15;
+            color: var(--brown-deep);
+            margin-bottom: 2rem;
+            overflow: hidden;
+        }
+
+        .hero-title span {
+            display: block;
+            opacity: 0;
+            transform: translateY(100%);
+        }
+
+        .hero-title .accent {
+            color: var(--gold);
+            font-style: italic;
+        }
+
+        .hero-desc {
+            font-size: 1rem;
+            font-weight: 300;
+            color: var(--text-muted);
+            max-width: 420px;
+            line-height: 1.8;
+            margin-bottom: 3rem;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-family: var(--font-body);
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--cream);
+            background: var(--brown-deep);
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: var(--radius-sm);
+            position: relative;
+            overflow: hidden;
+            transition: color 0.4s;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--gold);
+            transform: translateX(-101%);
+            transition: transform 0.5s var(--ease-out-expo);
+        }
+
+        .btn-primary:hover::before {
+            transform: translateX(0);
+        }
+
+        .btn-primary span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-primary svg {
+            position: relative;
+            z-index: 1;
+            transition: transform 0.4s var(--ease-out-expo);
+        }
+
+        .btn-primary:hover svg {
+            transform: translateX(4px);
+        }
+
+        .btn-secondary {
+            font-family: var(--font-body);
+            font-size: 0.8rem;
+            font-weight: 400;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            border-bottom: 1px solid var(--gold-light);
+            padding-bottom: 2px;
+            transition: color 0.3s, border-color 0.3s;
+        }
+
+        .btn-secondary:hover {
+            color: var(--gold);
+            border-color: var(--gold);
+        }
+
+        .hero-image {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform: scale(1.15);
+            transition: transform 8s var(--ease-out-expo);
+        }
+
+        .hero-image.revealed img {
+            transform: scale(1);
+        }
+
+        .hero-image-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to right, var(--warm-white) 0%, transparent 30%);
+            z-index: 1;
+        }
+
+        /* Hero reveal clip-path */
+        .hero-image-clip {
+            position: absolute;
+            inset: 0;
+            clip-path: inset(100% 0 0 0);
+            transition: clip-path 1.2s var(--ease-out-expo);
+        }
+
+        .hero-image-clip.revealed {
+            clip-path: inset(0 0 0 0);
+        }
+
+        /* Decorative line */
+        .hero-deco {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-family: var(--font-body);
+            font-size: 0.65rem;
+            font-weight: 400;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--text-light);
+            margin-top: 3rem;
+        }
+
+        .hero-deco::before {
+            content: '';
+            width: 40px;
+            height: 1px;
+            background: var(--gold);
+        }
+
+        /* Scroll indicator */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 3rem;
+            right: 3rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            z-index: 2;
+        }
+
+        .scroll-indicator span {
+            font-family: var(--font-body);
+            font-size: 0.6rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--text-light);
+            writing-mode: vertical-lr;
+        }
+
+        .scroll-line {
+            width: 1px;
+            height: 50px;
+            background: var(--gold-light);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .scroll-line::after {
+            content: '';
+            position: absolute;
+            top: -100%;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gold);
+            animation: scrollDown 2s var(--ease-out-expo) infinite;
+        }
+
+        @keyframes scrollDown {
+            0% { top: -100%; }
+            100% { top: 100%; }
+        }
+
+        /* ========================================
+           SECTION TITLES (shared)
+           ======================================== */
+        .section-tag {
+            font-family: var(--font-body);
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 1.2rem;
+        }
+
+        .section-title {
+            font-family: var(--font-heading);
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            font-weight: 400;
+            line-height: 1.2;
+            color: var(--brown-deep);
+            margin-bottom: 1.5rem;
+        }
+
+        .section-desc {
+            font-size: 1rem;
+            font-weight: 300;
+            color: var(--text-muted);
+            max-width: 550px;
+            line-height: 1.8;
+        }
+
+        /* ========================================
+           SERVICES — Points clés
+           ======================================== */
+        .services {
+            padding: 8rem 5rem;
+            position: relative;
+        }
+
+        .services-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .services-header .section-desc {
+            margin: 0 auto;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2px;
+        }
+
+        .service-card {
+            padding: 3rem 2rem;
+            background: var(--cream);
+            border-radius: var(--radius-md);
+            position: relative;
+            overflow: hidden;
+            transition: background 0.5s;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--gold);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.6s var(--ease-out-expo);
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-card:hover {
+            background: var(--cream-dark);
+        }
+
+        .service-number {
+            font-family: var(--font-heading);
+            font-size: 3rem;
+            font-weight: 400;
+            color: var(--gold-light);
+            opacity: 0.3;
+            line-height: 1;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-title {
+            font-family: var(--font-heading);
+            font-size: 1.1rem;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+            color: var(--brown-deep);
+            margin-bottom: 1rem;
+        }
+
+        .service-text {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        /* ========================================
+           ABOUT — Histoire avec image parallaxe
+           ======================================== */
+        .about {
+            padding: 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 80vh;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-image {
+            position: relative;
+            overflow: hidden;
+            border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s var(--ease-out-expo);
+        }
+
+        .about-image::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to right, transparent 70%, var(--warm-white) 100%);
+        }
+
+        .about-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 6rem 5rem 6rem 4rem;
+        }
+
+        .about-content .section-desc {
+            margin-bottom: 2rem;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+            padding-top: 3rem;
+            border-top: 1px solid rgba(177, 149, 77, 0.2);
+        }
+
+        .stat-number {
+            font-family: var(--font-heading);
+            font-size: clamp(2rem, 3vw, 2.8rem);
+            font-weight: 400;
+            color: var(--gold);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            font-weight: 400;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-light);
+        }
+
+        /* Counter animation */
+        .stat-number[data-count] {
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.5s, transform 0.5s var(--ease-out-expo);
+        }
+
+        .stat-number[data-count].counted {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ========================================
+           GALLERY — Bento grid asymétrique
+           ======================================== */
+        .gallery {
+            padding: 8rem 5rem;
+            background: var(--cream);
+            position: relative;
+        }
+
+        .gallery-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 4rem;
+        }
+
+        .gallery-header-right {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            max-width: 300px;
+            text-align: right;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            grid-auto-rows: 280px;
+            gap: 12px;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: var(--radius-md);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s var(--ease-out-expo);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.08);
+        }
+
+        .gallery-item::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(16, 15, 15, 0.4) 0%, transparent 50%);
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+
+        .gallery-item:hover::after {
+            opacity: 1;
+        }
+
+        .gallery-item-label {
+            position: absolute;
+            bottom: 1.2rem;
+            left: 1.2rem;
+            font-family: var(--font-body);
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--cream);
+            z-index: 2;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.4s, transform 0.4s var(--ease-out-expo);
+        }
+
+        .gallery-item:hover .gallery-item-label {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Bento positions */
+        .gallery-item:nth-child(1)  { grid-column: 1 / 6; grid-row: 1 / 3; }
+        .gallery-item:nth-child(2)  { grid-column: 6 / 9; }
+        .gallery-item:nth-child(3)  { grid-column: 9 / 13; }
+        .gallery-item:nth-child(4)  { grid-column: 6 / 10; }
+        .gallery-item:nth-child(5)  { grid-column: 10 / 13; grid-row: 2 / 4; }
+        .gallery-item:nth-child(6)  { grid-column: 1 / 5; }
+        .gallery-item:nth-child(7)  { grid-column: 5 / 10; }
+        .gallery-item:nth-child(8)  { grid-column: 1 / 4; }
+        .gallery-item:nth-child(9)  { grid-column: 4 / 8; }
+        .gallery-item:nth-child(10) { grid-column: 8 / 13; }
+
+        /* Reveal animation */
+        .gallery-item {
+            clip-path: inset(0 0 100% 0);
+            transition: clip-path 0.8s var(--ease-out-expo), transform 0.8s;
+        }
+
+        .gallery-item.revealed {
+            clip-path: inset(0 0 0 0);
+        }
+
+        /* ========================================
+           AMBIANCE — Horizontal scroll section
+           ======================================== */
+        .ambiance {
+            padding: 8rem 0 8rem 5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ambiance-header {
+            margin-bottom: 4rem;
+            padding-right: 5rem;
+        }
+
+        .ambiance-track {
+            display: flex;
+            gap: 1.5rem;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+            padding-bottom: 2rem;
+            scrollbar-width: none;
+        }
+
+        .ambiance-track::-webkit-scrollbar {
+            display: none;
+        }
+
+        .ambiance-card {
+            flex: 0 0 380px;
+            height: 500px;
+            position: relative;
+            overflow: hidden;
+            scroll-snap-align: start;
+            border-radius: var(--radius-lg);
+        }
+
+        .ambiance-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 1s var(--ease-out-expo);
+        }
+
+        .ambiance-card:hover img {
+            transform: scale(1.06);
+        }
+
+        .ambiance-card-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 2rem;
+            background: linear-gradient(to top, rgba(16, 15, 15, 0.7) 0%, transparent 100%);
+            transform: translateY(20%);
+            transition: transform 0.6s var(--ease-out-expo);
+        }
+
+        .ambiance-card:hover .ambiance-card-content {
+            transform: translateY(0);
+        }
+
+        .ambiance-card-title {
+            font-family: var(--font-heading);
+            font-size: 1.1rem;
+            font-weight: 400;
+            color: var(--cream);
+            letter-spacing: 0.03em;
+        }
+
+        .ambiance-card-sub {
+            font-size: 0.75rem;
+            color: var(--gold-light);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-top: 0.3rem;
+        }
+
+        /* ========================================
+           CTA BAND — Full-width
+           ======================================== */
+        .cta-band {
+            position: relative;
+            padding: 6rem 5rem;
+            background: var(--brown-deep);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            overflow: hidden;
+        }
+
+        .cta-band::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(177, 149, 77, 0.08) 0%, transparent 50%);
+        }
+
+        .cta-band-title {
+            font-family: var(--font-heading);
+            font-size: clamp(1.8rem, 3vw, 2.5rem);
+            font-weight: 400;
+            color: var(--cream);
+            line-height: 1.3;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-band-title em {
+            color: var(--gold);
+            font-style: italic;
+        }
+
+        .cta-band .btn-primary {
+            background: var(--gold);
+            color: var(--brown-deep);
+            position: relative;
+            z-index: 1;
+            flex-shrink: 0;
+        }
+
+        .cta-band .btn-primary::before {
+            background: var(--gold-light);
+        }
+
+        /* ========================================
+           PARTENAIRES — Marquee
+           ======================================== */
+        .partners {
+            padding: 5rem 0;
+            background: var(--cream);
+            overflow: hidden;
+        }
+
+        .partners-label {
+            text-align: center;
+            font-family: var(--font-body);
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--text-light);
+            margin-bottom: 3rem;
+        }
+
+        .marquee {
+            display: flex;
+            animation: marquee 30s linear infinite;
+            width: max-content;
+        }
+
+        .marquee-item {
+            font-family: var(--font-heading);
+            font-size: clamp(1.5rem, 3vw, 2.5rem);
+            font-weight: 400;
+            color: var(--gold-light);
+            opacity: 0.3;
+            white-space: nowrap;
+            padding: 0 3rem;
+            transition: opacity 0.3s;
+        }
+
+        .marquee-item:hover {
+            opacity: 0.7;
+        }
+
+        .marquee-separator {
+            color: var(--gold);
+            opacity: 0.2;
+            padding: 0 1rem;
+            font-size: 0.5rem;
+            align-self: center;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* ========================================
+           SHOWROOM — Info section
+           ======================================== */
+        .showroom {
+            padding: 8rem 5rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .showroom-content {
+            padding-right: 2rem;
+        }
+
+        .showroom-content .section-desc {
+            margin-bottom: 2.5rem;
+        }
+
+        .showroom-features {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.2rem;
+        }
+
+        .feature-icon {
+            width: 44px;
+            height: 44px;
+            background: var(--cream);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            color: var(--gold);
+        }
+
+        .feature-text h4 {
+            font-family: var(--font-heading);
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--brown-deep);
+            margin-bottom: 0.3rem;
+        }
+
+        .feature-text p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        .showroom-image {
+            position: relative;
+            overflow: hidden;
+            height: 600px;
+            border-radius: var(--radius-lg);
+        }
+
+        .showroom-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .showroom-image-tag {
+            position: absolute;
+            bottom: 2rem;
+            right: 2rem;
+            font-family: var(--font-heading);
+            font-size: 0.7rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--cream);
+            background: rgba(40, 33, 33, 0.8);
+            padding: 0.6rem 1.2rem;
+            border-radius: var(--radius-sm);
+            backdrop-filter: blur(8px);
+        }
+
+        /* ========================================
+           CONTACT / FOOTER
+           ======================================== */
+        .contact {
+            padding: 8rem 5rem 4rem;
+            background: var(--brown-deep);
+            color: var(--cream);
+            position: relative;
+        }
+
+        .contact::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 5rem;
+        }
+
+        .contact-brand {
+            padding-right: 2rem;
+        }
+
+        .contact-brand .nav-logo {
+            font-size: 1.4rem;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .contact-brand p {
+            font-size: 0.9rem;
+            color: rgba(245, 240, 225, 0.6);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .contact-social {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .contact-social a {
+            width: 40px;
+            height: 40px;
+            border: 1px solid rgba(177, 149, 77, 0.3);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold-light);
+            transition: background 0.3s, border-color 0.3s, transform 0.3s;
+        }
+
+        .contact-social a:hover {
+            background: var(--gold);
+            border-color: var(--gold);
+            color: var(--brown-deep);
+            transform: translateY(-3px);
+        }
+
+        .contact-col h3 {
+            font-family: var(--font-heading);
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-col p,
+        .contact-col a {
+            font-size: 0.9rem;
+            color: rgba(245, 240, 225, 0.6);
+            line-height: 2;
+            display: block;
+            transition: color 0.3s;
+        }
+
+        .contact-col a:hover {
+            color: var(--gold-light);
+        }
+
+        .contact-bottom {
+            border-top: 1px solid rgba(177, 149, 77, 0.15);
+            padding-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .contact-bottom p {
+            font-size: 0.75rem;
+            color: rgba(245, 240, 225, 0.4);
+        }
+
+        .contact-bottom a {
+            font-size: 0.75rem;
+            color: rgba(245, 240, 225, 0.4);
+            transition: color 0.3s;
+        }
+
+        .contact-bottom a:hover {
+            color: var(--gold-light);
+        }
+
+        /* ========================================
+           REVEAL ANIMATIONS
+           ======================================== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s var(--ease-out-expo), transform 0.8s var(--ease-out-expo);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-scale {
+            opacity: 0;
+            transform: scale(0.92);
+            transition: opacity 0.8s var(--ease-out-expo), transform 0.8s var(--ease-out-expo);
+        }
+
+        .reveal-scale.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .reveal-clip {
+            clip-path: inset(0 100% 0 0);
+            transition: clip-path 1s var(--ease-out-expo);
+        }
+
+        .reveal-clip.visible {
+            clip-path: inset(0 0 0 0);
+        }
+
+        .stagger-1 { transition-delay: 0.1s; }
+        .stagger-2 { transition-delay: 0.2s; }
+        .stagger-3 { transition-delay: 0.35s; }
+        .stagger-4 { transition-delay: 0.5s; }
+
+        /* ========================================
+           PREFERS REDUCED MOTION
+           ======================================== */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+
+            .reveal, .reveal-scale, .reveal-clip, .gallery-item {
+                opacity: 1;
+                transform: none;
+                clip-path: none;
+            }
+
+            .hero-title span, .hero-tag, .hero-desc, .hero-actions {
+                opacity: 1;
+                transform: none;
+            }
+
+            .hero-image img {
+                transform: scale(1);
+            }
+        }
+
+        /* ========================================
+           RESPONSIVE
+           ======================================== */
+        @media (max-width: 1024px) {
+            .topbar { padding: 0.4rem 2rem; font-size: 0.65rem; }
+            .nav { padding: 1.2rem 2rem; top: 32px; }
+            .nav.scrolled { padding: 0.8rem 2rem; }
+            .nav-links { display: none; }
+            .hamburger { display: flex; }
+
+            .hero {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto 50vh;
+            }
+
+            .hero-content {
+                padding: 7rem 2.5rem 3rem;
+                order: 1;
+            }
+
+            .hero-image { order: 2; }
+            .hero-deco { left: 2.5rem; bottom: auto; top: -2rem; display: none; }
+            .scroll-indicator { display: none; }
+
+            .services { padding: 5rem 2.5rem; }
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .about {
+                grid-template-columns: 1fr;
+            }
+
+            .about-image { height: 50vh; }
+            .about-content { padding: 4rem 2.5rem; }
+            .about-stats { grid-template-columns: repeat(3, 1fr); }
+
+            .gallery { padding: 5rem 2.5rem; }
+            .gallery-grid {
+                grid-template-columns: repeat(6, 1fr);
+                grid-auto-rows: 220px;
+            }
+            .gallery-item:nth-child(1)  { grid-column: 1 / 4; grid-row: auto; }
+            .gallery-item:nth-child(2)  { grid-column: 4 / 7; }
+            .gallery-item:nth-child(3)  { grid-column: 1 / 4; }
+            .gallery-item:nth-child(4)  { grid-column: 4 / 7; }
+            .gallery-item:nth-child(5)  { grid-column: 1 / 7; grid-row: auto; }
+            .gallery-item:nth-child(6)  { grid-column: 1 / 4; }
+            .gallery-item:nth-child(7)  { grid-column: 4 / 7; }
+            .gallery-item:nth-child(8)  { grid-column: 1 / 3; }
+            .gallery-item:nth-child(9)  { grid-column: 3 / 5; }
+            .gallery-item:nth-child(10) { grid-column: 5 / 7; }
+
+            .ambiance { padding: 5rem 0 5rem 2.5rem; }
+            .ambiance-header { padding-right: 2.5rem; }
+            .ambiance-card { flex: 0 0 300px; height: 400px; }
+
+            .cta-band {
+                flex-direction: column;
+                text-align: center;
+                gap: 2rem;
+                padding: 5rem 2.5rem;
+            }
+
+            .showroom {
+                grid-template-columns: 1fr;
+                padding: 5rem 2.5rem;
+            }
+
+            .showroom-image { height: 400px; }
+
+            .contact { padding: 5rem 2.5rem 3rem; }
+            .contact-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 2rem;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .topbar { padding: 0.35rem 1.5rem; }
+            .topbar-left span { display: none; }
+            .topbar-left a:last-child { display: none; }
+            .nav { padding: 1rem 1.5rem; top: 30px; }
+            .nav.scrolled { padding: 0.7rem 1.5rem; }
+            .nav-logo { font-size: 1.1rem; }
+
+            .hero { grid-template-rows: auto 40vh; }
+            .hero-content { padding: 6rem 1.5rem 2.5rem; }
+
+            .hero-title {
+                font-size: clamp(2rem, 8vw, 3rem);
+            }
+
+            .hero-actions {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .services { padding: 4rem 1.5rem; }
+            .services-grid { grid-template-columns: 1fr; }
+            .service-card { padding: 2rem 1.5rem; }
+
+            .about-content { padding: 3rem 1.5rem; }
+            .about-stats {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 1rem;
+            }
+
+            .gallery { padding: 4rem 1.5rem; }
+            .gallery-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+            .gallery-header-right { text-align: left; }
+            .gallery-grid {
+                grid-template-columns: 1fr 1fr;
+                grid-auto-rows: 180px;
+            }
+            .gallery-item:nth-child(n)  { grid-column: auto; grid-row: auto; }
+            .gallery-item:nth-child(1)  { grid-column: 1 / 3; }
+            .gallery-item:nth-child(5)  { grid-column: 1 / 3; }
+
+            .ambiance { padding: 4rem 0 4rem 1.5rem; }
+            .ambiance-card { flex: 0 0 280px; height: 360px; }
+
+            .cta-band { padding: 4rem 1.5rem; }
+
+            .showroom { padding: 4rem 1.5rem; }
+            .showroom-image { height: 300px; }
+
+            .contact { padding: 4rem 1.5rem 2rem; }
+            .contact-grid { grid-template-columns: 1fr; }
+            .contact-bottom {
+                flex-direction: column;
+                gap: 0.5rem;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Custom cursor -->
+    <div class="cursor-dot" id="cursorDot"></div>
+    <div class="cursor-ring" id="cursorRing"></div>
+
+    <!-- ========== TOP BAR ========== -->
+    <div class="topbar" id="topbar">
+        <div class="topbar-left">
+            <a href="tel:0388710617">03 88 71 06 17</a>
+            <span>|</span>
+            <a href="mailto:decoceram@wanadoo.fr">decoceram@wanadoo.fr</a>
+        </div>
+        <div class="topbar-social">
+            <a href="https://www.facebook.com/ENTREPRISE.HALLER" target="_blank" rel="noopener" aria-label="Facebook">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+            </a>
+            <a href="https://www.instagram.com/decoceram67/" target="_blank" rel="noopener" aria-label="Instagram">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg>
+            </a>
+            <a href="https://wa.me/33388710617" target="_blank" rel="noopener" aria-label="WhatsApp">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            </a>
+        </div>
+    </div>
+
+    <!-- ========== NAVIGATION ========== -->
+    <nav class="nav" id="navbar">
+        <a href="#" class="nav-logo">DECOCERAM</a>
+        <ul class="nav-links">
+            <li><a href="#services">Services</a></li>
+            <li><a href="#histoire">Notre histoire</a></li>
+            <li><a href="#galerie">Galerie</a></li>
+            <li><a href="#ambiances">Ambiances</a></li>
+            <li><a href="#showroom">Showroom</a></li>
+            <li><a href="#contact" class="nav-cta">Nous contacter</a></li>
+        </ul>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </nav>
+
+    <!-- Mobile menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#services" onclick="closeMobile()">Services</a>
+        <a href="#histoire" onclick="closeMobile()">Notre histoire</a>
+        <a href="#galerie" onclick="closeMobile()">Galerie</a>
+        <a href="#ambiances" onclick="closeMobile()">Ambiances</a>
+        <a href="#showroom" onclick="closeMobile()">Showroom</a>
+        <a href="#contact" class="mobile-cta" onclick="closeMobile()">Nous contacter</a>
+    </div>
+
+    <!-- ========== HERO ========== -->
+    <section class="hero" id="hero">
+        <div class="hero-content">
+            <p class="hero-tag">Carrelage d'exception depuis 1993</p>
+            <h1 class="hero-title">
+                <span>Decoceram</span>
+                <span class="accent">Haller</span>
+                <span>Carrelage</span>
+            </h1>
+            <p class="hero-desc">Depuis 1993, l'entreprise Haller Carrelage vous accompagne dans tous vos projets. Située à Monswiller, notre entreprise familiale dispose d'un showroom de 300 m².</p>
+            <div class="hero-actions">
+                <a href="#showroom" class="btn-primary">
+                    <span>Visiter le showroom</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </a>
+                <a href="tel:0388710617" class="btn-secondary">03 88 71 06 17</a>
+            </div>
+            <div class="hero-deco">Monswiller, Alsace</div>
+        </div>
+        <div class="hero-image">
+            <div class="hero-image-clip" id="heroClip">
+                <img src="https://le-de.cdn-website.com/069bd7d0034648e9b9f8cd90d0592b62/dms3rep/multi/opt/AMB_FABRIC2_GREY_WHITE_BRICK_COLD_FOREST_GREIGE_BAGNO-1920w.jpg" alt="Ambiance carrelage Decoceram" loading="eager">
+                <div class="hero-image-overlay"></div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span>Scroll</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- ========== SERVICES ========== -->
+    <section class="services" id="services">
+        <div class="services-header reveal">
+            <p class="section-tag">Nos expertises</p>
+            <h2 class="section-title">Decoceram Haller Carrelage</h2>
+            <p class="section-desc">Nous proposons un service complet grâce à notre propre équipe de poseurs, formés pour réaliser vos travaux avec professionnalisme et précision.</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card reveal stagger-1">
+                <div class="service-number">01</div>
+                <h3 class="service-title">Showroom 300 m²</h3>
+                <p class="service-text">Un large choix de carrelages pour tous les styles et toutes les pièces de la maison, présentés dans notre espace d'exposition.</p>
+            </div>
+            <div class="service-card reveal stagger-2">
+                <div class="service-number">02</div>
+                <h3 class="service-title">Direct d'usine</h3>
+                <p class="service-text">Approvisionnement direct depuis les meilleures usines d'Italie et d'Espagne pour une qualité et des prix imbattables.</p>
+            </div>
+            <div class="service-card reveal stagger-3">
+                <div class="service-number">03</div>
+                <h3 class="service-title">Vente & Pose</h3>
+                <p class="service-text">Notre propre équipe de poseurs professionnels assure la mise en oeuvre de vos carrelages avec précision et soin.</p>
+            </div>
+            <div class="service-card reveal stagger-4">
+                <div class="service-number">04</div>
+                <h3 class="service-title">Matériaux & Mise en oeuvre</h3>
+                <p class="service-text">Fourniture complète des matériaux et accessoires nécessaires à la réalisation de votre projet carrelage.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== ABOUT ========== -->
+    <section class="about" id="histoire">
+        <div class="about-image reveal-scale">
+            <img src="https://le-de.cdn-website.com/069bd7d0034648e9b9f8cd90d0592b62/dms3rep/multi/opt/59A3A0D9-A845-41B4-9F8B-F261EFC8359F-adef2e2f-1920w.jpeg" alt="Showroom Decoceram Haller" loading="lazy">
+        </div>
+        <div class="about-content">
+            <p class="section-tag reveal">Notre histoire</p>
+            <h2 class="section-title reveal">Une entreprise <em style="color: var(--gold); font-style: italic;">familiale</em></h2>
+            <p class="section-desc reveal">Depuis 1993, l'entreprise Haller Carrelage vous accompagne dans tous vos projets. En 2001, elle s'agrandit avec l'ouverture de Decoceram, magasin spécialisé dans la vente de carrelage.</p>
+            <p class="section-desc reveal" style="margin-top: 1rem;">Située à Monswiller, près de Saverne dans le Bas-Rhin (67), notre entreprise familiale dispose d'un showroom de 300 m², avec un large choix de carrelages pour tous les styles et toutes les pièces de la maison.</p>
+            <div class="about-stats">
+                <div class="reveal stagger-1">
+                    <div class="stat-number" data-count="30">0</div>
+                    <div class="stat-label">Ans d'expertise</div>
+                </div>
+                <div class="reveal stagger-2">
+                    <div class="stat-number" data-count="300">0</div>
+                    <div class="stat-label">m² de showroom</div>
+                </div>
+                <div class="reveal stagger-3">
+                    <div class="stat-number" data-count="2">0</div>
+                    <div class="stat-label">Pays fournisseurs</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== GALLERY ========== -->
+    <section class="gallery" id="galerie">
+        <div class="gallery-header">
+            <div>
+                <p class="section-tag reveal">Nos réalisations</p>
+                <h2 class="section-title reveal">Inspirations & Projets</h2>
+            </div>
+            <p class="gallery-header-right reveal">Découvrez nos réalisations et laissez-vous inspirer pour votre prochain projet.</p>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="https://le-de.cdn-website.com/069bd7d0034648e9b9f8cd90d0592b62/dms3rep/multi/opt/649885733_1721104789234744_3743509162050800953_n-1920w.jpg" alt="Réalisation carrelage" loading="lazy">
+
+            </div>
+            <div class="gallery-item">
+                <img src="https://le-de.cdn-website.com/069bd7d0034648e9b9f8cd90d0592b62/dms3rep/multi/opt/650842347_1721104912568065_3733201222448998604_n-1920w.jpg" alt="Réalisation carrelage" loading="lazy">
+
+            </div>
+            <div class="gallery-item">
+                <img src="https://le-de.cdn-website.com/069bd7d0034648e9b9f8cd90d0592b62/dms3rep/multi/opt/649868042_1721104869234736_87109075514542206_n-1920w.jpg" alt="Réalisation carrelage" loading="lazy">
+
+            </div>
+            <div class="gallery-item">
+                <img src="https://le-de.cdn-website.com/069bd7d0034648e9b9f8cd90d0592b62/dms3rep/multi/opt/649969623_1721104842568072_4554025311963344472_n-1920w.jpg" alt="Réalisation carrelage" loading="lazy">
+
+            </div>
+            <div class="gallery-item">
+                <img src="https://le-de.cdn-website.com/069bd7d0034648e9b9f8cd90d0592b62/dms3rep/multi/opt/649873866_1721104795901410_3528408322680780606_n-1920w.jpg" alt="Réalisation carrelage" loading="lazy">
+
+            </div>
+            <div class="gallery-item">
+                <img src="https://le-de.cdn-website.com/069bd7d0034648e9b9f8cd90d0592b62/dms3rep/multi/opt/650833654_1721104745901415_8928106962492599197_n-1920w.jpg" alt="Réalisation carrelage" loading="lazy">
+
+            </div>
+            <div class="gallery-item">
+                <img src="https://le-de.cdn-website.com/069bd7d0034648e9b9f8cd90d0592b62/dms3rep/multi/opt/650335850_1721104739234749_5195115926237705140_n-1920w.jpg" alt="Réalisation carrelage" loading="lazy">
+
+            </div>
+            <div class="gallery-item">
+                <img src="https://le-de.cdn-website.com/069bd7d0034648e9b9f8cd90d0592b62/dms3rep/multi/opt/650835208_1721104722568084_6932633483378726475_n-1920w.jpg" alt="Réalisation carrelage" loading="lazy">
+
+            </div>
+            <div class="gallery-item">
+                <img src="https://le-de.cdn-website.com/069bd7d0034648e9b9f8cd90d0592b62/dms3rep/multi/opt/650888754_1721104715901418_3599726586387360096_n-1920w.jpg" alt="Réalisation carrelage" loading="lazy">
+
+            </div>
+            <div class="gallery-item">
+                <img src="https://le-de.cdn-website.com/069bd7d0034648e9b9f8cd90d0592b62/dms3rep/multi/opt/417765384_1103944914284071_1358166544588101652_n-1920w.jpg" alt="Réalisation carrelage" loading="lazy">
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== AMBIANCES ========== -->
+    <section class="ambiance" id="ambiances">
+        <div class="ambiance-header">
+            <p class="section-tag reveal">Collections</p>
+            <h2 class="section-title reveal">Nos ambiances</h2>
+            <p class="section-desc reveal">Des collections sélectionnées directement auprès de nos usines partenaires en Italie et en Espagne.</p>
+        </div>
+        <div class="ambiance-track">
+            <div class="ambiance-card">
+                <img src="https://le-de.cdn-website.com/069bd7d0034648e9b9f8cd90d0592b62/dms3rep/multi/opt/AMB_COPPER_ELEMENT_GRID_EMERALD_COAL_BAGNO-1920w.jpg" alt="Ambiance Copper Emerald" loading="lazy">
+                <div class="ambiance-card-content">
+                    <h3 class="ambiance-card-title">Copper & Emerald</h3>
+                    <p class="ambiance-card-sub">Salle de bains</p>
+                </div>
+            </div>
+            <div class="ambiance-card">
+                <img src="https://le-de.cdn-website.com/069bd7d0034648e9b9f8cd90d0592b62/dms3rep/multi/opt/AMB_CONCRETE_ECRU_OLIVE_ELEMENT_GRID_CORTEN__PUBBLICO-1920w.jpg" alt="Ambiance Concrete Ecru" loading="lazy">
+                <div class="ambiance-card-content">
+                    <h3 class="ambiance-card-title">Concrete & Olive</h3>
+                    <p class="ambiance-card-sub">Espace public</p>
+                </div>
+            </div>
+            <div class="ambiance-card">
+                <img src="https://le-de.cdn-website.com/069bd7d0034648e9b9f8cd90d0592b62/dms3rep/multi/opt/AMB_FABRIC2_NAVY_JADE_GREY_INDUSTRIAL_GREY_BAGNO_RIF-1920w.jpg" alt="Ambiance Fabric Navy" loading="lazy">
+                <div class="ambiance-card-content">
+                    <h3 class="ambiance-card-title">Navy & Jade</h3>
+                    <p class="ambiance-card-sub">Salle de bains</p>
+                </div>
+            </div>
+            <div class="ambiance-card">
+                <img src="https://le-de.cdn-website.com/069bd7d0034648e9b9f8cd90d0592b62/dms3rep/multi/opt/AMB_FABRIC2_SQUARE_FOREST_HONEY_BEDROOM-1920w.jpg" alt="Ambiance Forest Honey" loading="lazy">
+                <div class="ambiance-card-content">
+                    <h3 class="ambiance-card-title">Forest & Honey</h3>
+                    <p class="ambiance-card-sub">Chambre</p>
+                </div>
+            </div>
+            <div class="ambiance-card">
+                <img src="https://le-de.cdn-website.com/069bd7d0034648e9b9f8cd90d0592b62/dms3rep/multi/opt/AMB_PIETRA_DEL_SUD_AVORIO_SABBIA_IN_OUT-1920w.jpg" alt="Ambiance Pietra Del Sud" loading="lazy">
+                <div class="ambiance-card-content">
+                    <h3 class="ambiance-card-title">Pietra del Sud</h3>
+                    <p class="ambiance-card-sub">Intérieur / Extérieur</p>
+                </div>
+            </div>
+            <div class="ambiance-card">
+                <img src="https://le-de.cdn-website.com/069bd7d0034648e9b9f8cd90d0592b62/dms3rep/multi/opt/AMB_ARKADIA_GREY_RH_CLOUD_BAGNO_RIF-1920w.jpg" alt="Ambiance Arkadia Grey" loading="lazy">
+                <div class="ambiance-card-content">
+                    <h3 class="ambiance-card-title">Arkadia Grey</h3>
+                    <p class="ambiance-card-sub">Salle de bains</p>
+                </div>
+            </div>
+            <div class="ambiance-card">
+                <img src="https://le-de.cdn-website.com/069bd7d0034648e9b9f8cd90d0592b62/dms3rep/multi/opt/AMB_FABRIC2_BRICK_COLD_RESHUB_DUST_CUCINA-1920w.jpg" alt="Ambiance Brick Cold" loading="lazy">
+                <div class="ambiance-card-content">
+                    <h3 class="ambiance-card-title">Brick & Dust</h3>
+                    <p class="ambiance-card-sub">Cuisine</p>
+                </div>
+            </div>
+            <div class="ambiance-card">
+                <img src="https://le-de.cdn-website.com/069bd7d0034648e9b9f8cd90d0592b62/dms3rep/multi/opt/AMB_PDELSUD_AVORIO_LIVING-1920w.jpg" alt="Ambiance Avorio Living" loading="lazy">
+                <div class="ambiance-card-content">
+                    <h3 class="ambiance-card-title">Avorio</h3>
+                    <p class="ambiance-card-sub">Salon</p>
+                </div>
+            </div>
+            <div class="ambiance-card">
+                <img src="https://le-de.cdn-website.com/069bd7d0034648e9b9f8cd90d0592b62/dms3rep/multi/opt/AMB_ARKADIA_IVORY_TAUPE_LIVING_C2-1920w.jpg" alt="Ambiance Arkadia Ivory" loading="lazy">
+                <div class="ambiance-card-content">
+                    <h3 class="ambiance-card-title">Arkadia Ivory</h3>
+                    <p class="ambiance-card-sub">Salon</p>
+                </div>
+            </div>
+            <div class="ambiance-card">
+                <img src="https://le-de.cdn-website.com/069bd7d0034648e9b9f8cd90d0592b62/dms3rep/multi/opt/STILL_VIKEN_BEIGE-1920w.jpg" alt="Ambiance Viken Beige" loading="lazy">
+                <div class="ambiance-card-content">
+                    <h3 class="ambiance-card-title">Viken Beige</h3>
+                    <p class="ambiance-card-sub">Collection</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== CTA BAND ========== -->
+    <section class="cta-band">
+        <h2 class="cta-band-title reveal">Votre projet carrelage<br>mérite un <em>accompagnement d'exception</em></h2>
+        <a href="tel:0388710617" class="btn-primary reveal stagger-2">
+            <span>Appelez-nous</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/>
+            </svg>
+        </a>
+    </section>
+
+    <!-- ========== PARTNERS MARQUEE ========== -->
+    <section class="partners">
+        <p class="partners-label">Nos usines partenaires</p>
+        <div class="marquee" aria-hidden="true">
+            <span class="marquee-item">Italie</span>
+            <span class="marquee-separator">&#9670;</span>
+            <span class="marquee-item">Espagne</span>
+            <span class="marquee-separator">&#9670;</span>
+            <span class="marquee-item">Grès Céram</span>
+            <span class="marquee-separator">&#9670;</span>
+            <span class="marquee-item">Revêtement</span>
+            <span class="marquee-separator">&#9670;</span>
+            <span class="marquee-item">Extérieur</span>
+            <span class="marquee-separator">&#9670;</span>
+            <span class="marquee-item">Faïence</span>
+            <span class="marquee-separator">&#9670;</span>
+            <span class="marquee-item">Effet Marbre</span>
+            <span class="marquee-separator">&#9670;</span>
+            <span class="marquee-item">Effet Bois</span>
+            <span class="marquee-separator">&#9670;</span>
+            <span class="marquee-item">Effet Béton</span>
+            <span class="marquee-separator">&#9670;</span>
+            <span class="marquee-item">Carrelage Déco</span>
+            <span class="marquee-separator">&#9670;</span>
+            <!-- Dupliqué pour boucle infinie -->
+            <span class="marquee-item">Italie</span>
+            <span class="marquee-separator">&#9670;</span>
+            <span class="marquee-item">Espagne</span>
+            <span class="marquee-separator">&#9670;</span>
+            <span class="marquee-item">Grès Céram</span>
+            <span class="marquee-separator">&#9670;</span>
+            <span class="marquee-item">Revêtement</span>
+            <span class="marquee-separator">&#9670;</span>
+            <span class="marquee-item">Extérieur</span>
+            <span class="marquee-separator">&#9670;</span>
+            <span class="marquee-item">Faïence</span>
+            <span class="marquee-separator">&#9670;</span>
+            <span class="marquee-item">Effet Marbre</span>
+            <span class="marquee-separator">&#9670;</span>
+            <span class="marquee-item">Effet Bois</span>
+            <span class="marquee-separator">&#9670;</span>
+            <span class="marquee-item">Effet Béton</span>
+            <span class="marquee-separator">&#9670;</span>
+            <span class="marquee-item">Carrelage Déco</span>
+            <span class="marquee-separator">&#9670;</span>
+        </div>
+    </section>
+
+    <!-- ========== SHOWROOM ========== -->
+    <section class="showroom" id="showroom">
+        <div class="showroom-content">
+            <p class="section-tag reveal">Venez nous voir</p>
+            <h2 class="section-title reveal">Notre showroom</h2>
+            <p class="section-desc reveal">Située à Monswiller, près de Saverne dans le Bas-Rhin (67), notre entreprise familiale dispose d'un showroom de 300 m², avec un large choix de carrelages pour tous les styles et toutes les pièces de la maison.</p>
+            <div class="showroom-features">
+                <div class="feature-item reveal stagger-1">
+                    <div class="feature-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
+                            <circle cx="12" cy="10" r="3"/>
+                        </svg>
+                    </div>
+                    <div class="feature-text">
+                        <h4>Adresse</h4>
+                        <p>Zone Industrielle Rue du Zornhoff<br>67700 Monswiller</p>
+                    </div>
+                </div>
+                <div class="feature-item reveal stagger-2">
+                    <div class="feature-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/>
+                        </svg>
+                    </div>
+                    <div class="feature-text">
+                        <h4>Téléphone</h4>
+                        <p><a href="tel:0388710617">03 88 71 06 17</a></p>
+                    </div>
+                </div>
+                <div class="feature-item reveal stagger-3">
+                    <div class="feature-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                            <path d="M22 6l-10 7L2 6"/>
+                        </svg>
+                    </div>
+                    <div class="feature-text">
+                        <h4>Email</h4>
+                        <p><a href="mailto:decoceram@wanadoo.fr">decoceram@wanadoo.fr</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="showroom-image reveal-scale">
+            <img src="https://le-de.cdn-website.com/069bd7d0034648e9b9f8cd90d0592b62/dms3rep/multi/opt/AMB_PIETRA_DEL_SUD_AVORIO_SABBIA_IN_OUT_ZEN-1920w.jpg" alt="Showroom Decoceram ambiance zen" loading="lazy">
+            <span class="showroom-image-tag">Showroom 300 m²</span>
+        </div>
+    </section>
+
+    <!-- ========== CONTACT / FOOTER ========== -->
+    <footer class="contact" id="contact">
+        <div class="contact-grid">
+            <div class="contact-brand">
+                <span class="nav-logo">DECOCERAM</span>
+                <p>Depuis 1993, l'entreprise Haller Carrelage vous accompagne dans tous vos projets. Vente et pose de carrelage à Monswiller, Bas-Rhin.</p>
+                <div class="contact-social">
+                    <a href="https://www.facebook.com/ENTREPRISE.HALLER" target="_blank" rel="noopener" aria-label="Facebook">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/>
+                        </svg>
+                    </a>
+                    <a href="https://www.instagram.com/decoceram67/" target="_blank" rel="noopener" aria-label="Instagram">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="2" width="20" height="20" rx="5"/>
+                            <circle cx="12" cy="12" r="5"/>
+                            <circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/>
+                        </svg>
+                    </a>
+                    <a href="mailto:decoceram@wanadoo.fr" aria-label="Email">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                            <path d="M22 6l-10 7L2 6"/>
+                        </svg>
+                    </a>
+                    <a href="https://wa.me/33388710617" target="_blank" rel="noopener" aria-label="WhatsApp">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+            <div class="contact-col">
+                <h3>Navigation</h3>
+                <a href="#services">Services</a>
+                <a href="#histoire">Notre histoire</a>
+                <a href="#galerie">Galerie</a>
+                <a href="#ambiances">Ambiances</a>
+                <a href="#showroom">Showroom</a>
+            </div>
+            <div class="contact-col">
+                <h3>Spécialités</h3>
+                <p>Effet marbre</p>
+                <p>Effet bois</p>
+                <p>Effet béton</p>
+                <p>Faïence murale</p>
+                <p>Carrelage extérieur</p>
+                <p>Douche à l'italienne</p>
+            </div>
+            <div class="contact-col">
+                <h3>Contact</h3>
+                <a href="tel:0388710617">03 88 71 06 17</a>
+                <a href="mailto:decoceram@wanadoo.fr">decoceram@wanadoo.fr</a>
+                <p>Zone Industrielle</p>
+                <p>Rue du Zornhoff</p>
+                <p>67700 Monswiller</p>
+            </div>
+        </div>
+        <div class="contact-bottom">
+            <p>&copy; 2024 Decoceram Haller — Tous droits réservés</p>
+            <a href="#">Mentions légales</a>
+        </div>
+    </footer>
+
+    <!-- ========== JAVASCRIPT ========== -->
+    <script>
+        // ===== Custom cursor =====
+        const dot = document.getElementById('cursorDot');
+        const ring = document.getElementById('cursorRing');
+        let mouseX = 0, mouseY = 0;
+        let ringX = 0, ringY = 0;
+
+        if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+            document.addEventListener('mousemove', e => {
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+                dot.style.left = mouseX - 3 + 'px';
+                dot.style.top = mouseY - 3 + 'px';
+            });
+
+            function animateRing() {
+                ringX += (mouseX - ringX) * 0.12;
+                ringY += (mouseY - ringY) * 0.12;
+                ring.style.left = ringX - 20 + 'px';
+                ring.style.top = ringY - 20 + 'px';
+                requestAnimationFrame(animateRing);
+            }
+            animateRing();
+
+            document.querySelectorAll('a, button, .hover-target').forEach(el => {
+                el.addEventListener('mouseenter', () => ring.classList.add('hover'));
+                el.addEventListener('mouseleave', () => ring.classList.remove('hover'));
+            });
+        }
+
+        // ===== Nav scroll + topbar hide =====
+        const nav = document.getElementById('navbar');
+        const topbar = document.getElementById('topbar');
+        let lastScroll = 0;
+
+        window.addEventListener('scroll', () => {
+            const scrollY = window.scrollY;
+            if (scrollY > 80) {
+                nav.classList.add('scrolled');
+                topbar.classList.add('hidden');
+            } else {
+                nav.classList.remove('scrolled');
+                topbar.classList.remove('hidden');
+            }
+            lastScroll = scrollY;
+        }, { passive: true });
+
+        // ===== Mobile menu =====
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            mobileMenu.classList.toggle('open');
+            document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+        });
+
+        function closeMobile() {
+            hamburger.classList.remove('active');
+            mobileMenu.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        // ===== Hero animation =====
+        window.addEventListener('load', () => {
+            const heroClip = document.getElementById('heroClip');
+            const heroTag = document.querySelector('.hero-tag');
+            const heroLines = document.querySelectorAll('.hero-title span');
+            const heroDesc = document.querySelector('.hero-desc');
+            const heroActions = document.querySelector('.hero-actions');
+
+            setTimeout(() => {
+                heroClip.classList.add('revealed');
+                heroClip.closest('.hero-image').classList.add('revealed');
+            }, 300);
+
+            setTimeout(() => {
+                heroTag.style.opacity = '1';
+                heroTag.style.transform = 'translateY(0)';
+                heroTag.style.transition = 'opacity 0.8s, transform 0.8s var(--ease-out-expo)';
+            }, 500);
+
+            heroLines.forEach((line, i) => {
+                setTimeout(() => {
+                    line.style.opacity = '1';
+                    line.style.transform = 'translateY(0)';
+                    line.style.transition = 'opacity 0.8s, transform 0.8s var(--ease-out-expo)';
+                }, 700 + i * 150);
+            });
+
+            setTimeout(() => {
+                heroDesc.style.opacity = '1';
+                heroDesc.style.transform = 'translateY(0)';
+                heroDesc.style.transition = 'opacity 0.8s, transform 0.8s var(--ease-out-expo)';
+            }, 1200);
+
+            setTimeout(() => {
+                heroActions.style.opacity = '1';
+                heroActions.style.transform = 'translateY(0)';
+                heroActions.style.transition = 'opacity 0.8s, transform 0.8s var(--ease-out-expo)';
+            }, 1400);
+        });
+
+        // ===== Scroll reveal =====
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px 0px -60px 0px',
+            threshold: 0.1
+        };
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal, .reveal-scale, .reveal-clip').forEach(el => {
+            revealObserver.observe(el);
+        });
+
+        // ===== Gallery reveal =====
+        const galleryObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const items = entry.target.querySelectorAll('.gallery-item');
+                    items.forEach((item, i) => {
+                        setTimeout(() => {
+                            item.classList.add('revealed');
+                        }, i * 100);
+                    });
+                    galleryObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.15 });
+
+        const galleryGrid = document.querySelector('.gallery-grid');
+        if (galleryGrid) galleryObserver.observe(galleryGrid);
+
+        // ===== Counter animation =====
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const el = entry.target;
+                    const target = parseInt(el.dataset.count);
+                    const duration = 2000;
+                    const start = performance.now();
+
+                    el.classList.add('counted');
+
+                    function update(now) {
+                        const elapsed = now - start;
+                        const progress = Math.min(elapsed / duration, 1);
+                        const eased = 1 - Math.pow(1 - progress, 4);
+                        const current = Math.round(eased * target);
+
+                        if (target >= 100) {
+                            el.textContent = current + '+';
+                        } else {
+                            el.textContent = current + '+';
+                        }
+
+                        if (progress < 1) {
+                            requestAnimationFrame(update);
+                        }
+                    }
+
+                    requestAnimationFrame(update);
+                    counterObserver.unobserve(el);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll('[data-count]').forEach(el => {
+            counterObserver.observe(el);
+        });
+
+        // ===== Smooth scroll for anchor links =====
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // ===== Parallax on about image =====
+        const aboutImg = document.querySelector('.about-image img');
+        if (aboutImg && window.matchMedia('(hover: hover)').matches) {
+            window.addEventListener('scroll', () => {
+                const rect = aboutImg.closest('.about').getBoundingClientRect();
+                if (rect.top < window.innerHeight && rect.bottom > 0) {
+                    const progress = (window.innerHeight - rect.top) / (window.innerHeight + rect.height);
+                    aboutImg.style.transform = `translateY(${(progress - 0.5) * -40}px)`;
+                }
+            }, { passive: true });
+        }
+    </script>
+</body>
+</html>

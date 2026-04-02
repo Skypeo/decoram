@@ -1,0 +1,30 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx skills:*)",
+      "Bash(plugin marketplace:*)",
+      "Read(//c/Users/monke/.agents/skills/design-taste-frontend/**)",
+      "Read(//c/Users/monke/.agents/skills/stitch-design-taste/**)",
+      "WebSearch",
+      "WebFetch(domain:unsplash.com)",
+      "WebFetch(domain:images.unsplash.com)",
+      "WebFetch(domain:www.decoceram-67.fr)",
+      "Read(//c/Users/monke/OneDrive/Bureau/**)",
+      "Bash(python3 src/ui-ux-pro-max/scripts/search.py \"tile showroom interior design ceramics bathroom kitchen\" --domain style -n 8)",
+      "Bash(python src/ui-ux-pro-max/scripts/search.py \"tile showroom interior design ceramics bathroom kitchen\" --domain style -n 8)",
+      "Bash(where python3:*)",
+      "Bash(where python:*)",
+      "Bash(ls /c/Python*/python.exe)",
+      "Read(//c/Users/monke/AppData/Local/Programs/**)",
+      "Bash(/c/Users/monke/AppData/Local/Microsoft/WindowsApps/python3 src/ui-ux-pro-max/scripts/search.py \"tile showroom interior design ceramics\" --domain style -n 8)",
+      "Bash(py --version)",
+      "Bash(py -3 --version)",
+      "Bash(py src/ui-ux-pro-max/scripts/search.py \"tile showroom interior design ceramics bathroom\" --domain style -n 8)",
+      "Bash(py .claude/skills/ui-ux-pro-max/scripts/search.py \"tile showroom interior design ceramics bathroom\" --domain style -n 8)",
+      "Bash(py .claude/skills/ui-ux-pro-max/scripts/search.py \"warm organic luxury natural material\" --domain style -n 10)",
+      "Bash(py .claude/skills/ui-ux-pro-max/scripts/search.py \"showroom tiles interior premium\" --domain typography -n 8)",
+      "Bash(py .claude/skills/ui-ux-pro-max/scripts/search.py \"interior design showroom\" --domain ux -n 5)",
+      "Bash(py .claude/skills/ui-ux-pro-max/scripts/search.py \"showroom retail home\" --domain landing -n 3)"
+    ]
+  }
+}
